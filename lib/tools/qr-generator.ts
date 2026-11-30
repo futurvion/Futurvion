@@ -37,7 +37,8 @@ export const defaultQrCustomization = {
   background: "#ffffff",
   size: 512,
   errorCorrection: "M" as const,
-  margin: 2,
+  // ISO/IEC 18004 quiet zone: at least four modules on every side.
+  margin: 4,
 };
 
 export type QrCustomization = typeof defaultQrCustomization;

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { site } from "@/config/site";
 import sitemap from "@/app/sitemap";
+import { blogArticles } from "@/data/blog";
 
 describe("SEO sitemap", () => {
   it("uses the canonical host for every public URL", () => {
@@ -20,6 +21,26 @@ describe("SEO sitemap", () => {
       `${site.url}/blog/benefits-of-ai-agents`,
       `${site.url}/blog/ai-agents-vs-chatbots`,
       `${site.url}/blog/ai-agents-vs-assistants-vs-automation`,
+      `${site.url}/blog/qr-codes-that-scan-reliably`,
+      `${site.url}/blog/small-business-website-launch-checklist`,
     ]));
+  });
+
+  it("dates every article entry from the blog registry", () => {
+    const entries = sitemap();
+
+    for (const article of blogArticles) {
+      expect(entries).toContainEqual(expect.objectContaining({
+        url: `${site.url}${article.path}`,
+        lastModified: article.updated,
+      }));
+    }
+  });
+
+  it("omits noindexed illustrative work and aggregated job detail pages", () => {
+    const paths = sitemap().map(({ url }) => new URL(url).pathname);
+
+    expect(paths.some(path => path === "/work" || path.startsWith("/work/"))).toBe(false);
+    expect(paths.some(path => path.startsWith("/jobs/"))).toBe(false);
   });
 });

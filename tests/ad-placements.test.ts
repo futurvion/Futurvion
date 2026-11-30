@@ -58,6 +58,14 @@ describe("AdSense configuration", () => {
     expect(config.placements.jobsListing.interval).toBe(6);
   });
 
+  it("keeps listing pages and aggregated job content ad-free", () => {
+    const config = createAdsConfig({});
+
+    expect(config.placements.blogListing.enabled).toBe(false);
+    expect(config.placements.jobsListing.enabled).toBe(false);
+    expect(config.placements.blogSidebar.enabled).toBe(true);
+  });
+
   it.each([
     ["/", false],
     ["/about", false],
@@ -75,8 +83,8 @@ describe("AdSense configuration", () => {
     ["/blog", true],
     ["/blog/", true],
     ["/blog/what-are-ai-agents", true],
-    ["/jobs", true],
-    ["/jobs/example-job", true],
+    ["/jobs", false],
+    ["/jobs/example-job", false],
     ["/blogging", false],
     ["/jobs-archive", false],
   ])("restricts ad eligibility for %s", (pathname, expected) => {

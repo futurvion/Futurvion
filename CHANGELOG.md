@@ -4,6 +4,8 @@ Only changes supported by the repository or Git history are listed. Unreleased e
 
 ## Unreleased
 
+- Addressed the AdSense "Low value content" rejection: ads now run only on original blog articles (jobs listing/details and the blog index are ad-free); aggregated job detail pages and illustrative work concepts are `noindex, follow` and removed from the sitemap; articles show an editorial byline with published/updated dates shared with `BlogPosting` JSON-LD and sitemap `lastmod` via `data/blog.ts`; added two original guides (reliable QR codes, small business website launch checklist); added usage guidance to the QR generator and changed its default margin to the standard four-module quiet zone; listed the six developer tools in `/tools`; job details now state the listing source and that Futurvion is not the employer; numbered lists in articles render their numbers.
+
 - Enabled standalone Linux builds for AWS SSH releases and documented isolated builds, candidate checks, PM2 activation, and filesystem rollback. Fixed the database DNS fallback to preserve successful all-address lookup results, preventing internal toolbox rewrites from hanging.
 
 - Fixed the `www` → apex canonical-host redirect for self-hosted deployments: `proxy.ts` now matches the forwarded `Host` header instead of only `request.nextUrl.hostname`, which `next start` sets to its bind address. Production previously served every `www.futurvion.in` page with HTTP 200, creating duplicate URLs reported by Search Console as "Alternate page with proper canonical tag".

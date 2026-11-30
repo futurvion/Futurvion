@@ -10,7 +10,9 @@ import { siteStyles } from "@/config/styles";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const job = await getJob(slug);
-  return { title: job ? `${job.title} at ${job.companyName} | Futurvion Jobs` : "Job not found", alternates: { canonical: `${site.url}/jobs/${slug}` }, robots: { index: Boolean(job?.status === "active") } };
+  // Descriptions are copied from the employer's public posting, so detail pages
+  // stay out of search results (the original posting is the authoritative copy).
+  return { title: job ? `${job.title} at ${job.companyName} | Futurvion Jobs` : "Job not found", alternates: { canonical: `${site.url}/jobs/${slug}` }, robots: { index: false, follow: true } };
 }
 
 export default async function JobPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -27,6 +29,7 @@ export default async function JobPage({ params }: { params: Promise<{ slug: stri
       <h1>{job.title}</h1>
       <p className="job-detail-company">{job.companyName}</p>
       <div className="job-tags">{[job.location, job.workMode !== "unknown" ? job.workMode : null, job.employmentType, job.experienceLevel].filter(Boolean).map(value => <span key={value}>{value}</span>)}</div>
+      <p className="job-source-note">Listed from {job.companyName}&apos;s public careers page via {sourceLabel(job.sourceProvider)}. Futurvion is not the employer; apply and confirm details on the original posting.</p>
       {apply ? <a className={`${siteStyles.button} button button-light ${siteStyles.buttonLight}`} href={apply} data-analytics-event="apply_click" data-job-id={job.slug} target="_blank" rel="noopener noreferrer">View original posting ↗</a> : <p>This opportunity is no longer accepting applications.</p>}
     </div></section>
     <section className={`${siteStyles.pageSection} page-section`}><div className={`${siteStyles.container} job-detail-layout`}>

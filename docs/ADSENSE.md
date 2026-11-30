@@ -9,8 +9,8 @@ whenever `NEXT_PUBLIC_ADSENSE_CLIENT_ID` is set, independent of
 visitor advertising consent. This is the AdSense "Meta tag" verification
 method from the "Connect your site" flow: it lets Google crawl and verify
 `futurvion.in` for site ownership even though the official `adsbygoogle.js`
-loader (`components/ads/adsense-script.tsx`) only loads on `/blog` and `/jobs`
-after a visitor grants advertising consent, which would otherwise make the
+loader (`components/ads/adsense-script.tsx`) only loads on `/blog` after a
+visitor grants advertising consent, which would otherwise make the
 "AdSense code snippet" verification method unreliable (it would be absent
 from the homepage entirely and absent everywhere for an unconsented crawl).
 The meta tag only declares account ownership; it does not request, serve, or
@@ -19,9 +19,9 @@ unblock ads, and does not change any of the consent/placement gates below.
 ## Current behavior and safety gates
 
 AdSense is disabled by default. The application loads Google’s official
-AdSense script only within the `/blog` and `/jobs` route segments. A reusable
-ad unit also checks the current pathname against an exact `/blog` or `/jobs`
-route-prefix allowlist on every render, removing the unit during client-side
+AdSense script only within the `/blog` route segment. A reusable ad unit also
+checks the current pathname against an exact `/blog` route-prefix allowlist on
+every render, removing the unit during client-side
 navigation to any other route. Ads appear only when all of the following are
 true:
 
@@ -87,23 +87,35 @@ Restart the development server after changing local environment values.
 
 ## Placement policy
 
-- **Blog listing:** an ad may appear after every two cards, never before the
-  first card or after the final card. With the current four-card listing, one
-  listing unit appears between the second and third cards.
+- **Blog listing:** disabled (2026-11-30). The index is navigation rather than
+  publisher content. The interval logic remains in `config/ads.ts` if this is
+  deliberately re-enabled after the site has substantially more articles.
 - **Blog articles:** one ad after the second major section, then after every
   three additional sections, only at explicit boundaries between complete
   sections. Short articles do not get an ad at the end. Paragraphs, headings,
   lists, tables, images, and code are not split.
 - **Article sidebar:** one responsive display unit, shown only at viewport
   widths above 1100px. It is in normal document flow, not sticky or fixed.
-- **Jobs listing:** an ad may appear after every six job cards, never before
-  the first card or after the final card. It spans the results grid and is
-  separated from each card's details and apply actions.
-- **Job details:** no ad unit is currently placed on detail pages, keeping
-  application actions and job information free of ads.
+- **Jobs listing and details:** disabled and excluded by the route guard
+  (2026-11-30). Job content is aggregated from third-party career pages and the
+  listing renders in the browser, which matches AdSense's low-value/scraped
+  content criteria. Job detail pages are also `noindex, follow`.
 - **All other routes:** the homepage, about, contact, services, solutions,
-  work, legal pages, developer tools, admin, and any route outside `/blog` or
-  `/jobs` are excluded by the central route guard.
+  work, legal pages, tools, jobs, admin, and any route outside `/blog` are
+  excluded by the central route guard.
+
+## Low value content review (2026-11-30)
+
+AdSense rejected the site for "Low value content". Changes made in response:
+ads restricted to original blog articles; aggregated job detail pages and the
+illustrative `/work` concepts set to `noindex, follow` and removed from the
+sitemap; visible bylines plus published/updated dates (and matching
+`BlogPosting` dates and sitemap `lastmod`) from `data/blog.ts`; two new
+original guides; usage guidance on the QR tool page; and the developer tools
+listed in `/tools`. Before requesting another review, the owner should also
+add real ownership/team details to `/about`, keep publishing original articles
+on a regular schedule, expand the thin service pages, and allow time for
+organic traffic. Approval remains Google's decision.
 
 To adjust listing or article frequency, edit the central settings in
 `config/ads.ts`. To add an article unit, place `InContentAd` between complete
@@ -168,8 +180,8 @@ change.
       your site" verification passes.
 - [ ] The production build has the intended environment values; the global
       switch is enabled only after all prior steps are complete.
-- [ ] Blog listing, long and short articles, desktop sidebar, mobile layout,
-      jobs listing, job details, excluded routes, client-side navigation, and
+- [ ] Long and short articles, desktop sidebar, mobile layout, ad-free blog
+      listing and jobs pages, excluded routes, client-side navigation, and
       consent behavior have been checked in production.
 - [ ] Check the browser network panel and AdSense dashboard for script,
       policy, consent, or serving errors. Ad blockers, unavailable inventory,

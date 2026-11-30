@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { blogArticleByPath } from "@/data/blog";
 
 type BlogPostingJsonLdProps = {
   headline: string;
@@ -14,6 +15,7 @@ export function BlogPostingJsonLd({
   articleSection,
 }: BlogPostingJsonLdProps) {
   const url = `${site.url}${path}`;
+  const article = blogArticleByPath(path);
   const organizationId = `${site.url}/#organization`;
   const structuredData = {
     "@context": "https://schema.org",
@@ -27,6 +29,9 @@ export function BlogPostingJsonLd({
       "@id": url,
     },
     articleSection,
+    ...(article
+      ? { datePublished: article.published, dateModified: article.updated }
+      : {}),
     author: {
       "@type": "Organization",
       "@id": organizationId,
