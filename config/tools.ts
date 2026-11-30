@@ -1,3 +1,5 @@
+import { tools as developerTools, utilityOrigin } from "@/features/toolbox/catalog";
+
 export type ToolIcon = "qr" | "image" | "file" | "text" | "code" | "tools";
 
 export type ToolDefinition = {
@@ -27,6 +29,20 @@ export const toolRegistry: ToolDefinition[] = [
     route: "/tools/qr-generator",
     tags: ["qr", "productivity", "wifi", "links", "contacts"],
   },
+  // Developer utilities are served from the utility subdomain; list them here so
+  // the main directory reflects every tool Futurvion publishes.
+  ...developerTools.map((tool): ToolDefinition => ({
+    id: tool.slug,
+    name: tool.name,
+    slug: tool.slug,
+    description: tool.description,
+    category: tool.category,
+    icon: "code",
+    available: true,
+    featured: false,
+    route: `${utilityOrigin}/tools/${tool.slug}`,
+    tags: ["developer", ...tool.category.toLowerCase().split(" ")],
+  })),
 ];
 
 export const availableTools = toolRegistry.filter((tool) => tool.available);

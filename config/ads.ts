@@ -21,13 +21,16 @@ export function createAdsConfig(environment: AdsEnvironment) {
       slot: environment.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_SIDEBAR?.trim() ?? "",
       desktopOnly: true,
     },
+    // Listing pages are navigation, not publisher content. Keep ads on articles only.
     blogListing: {
-      enabled: true,
+      enabled: false,
       slot: environment.NEXT_PUBLIC_ADSENSE_SLOT_BLOG_LISTING?.trim() ?? "",
       interval: 2,
     },
+    // Job listings are aggregated from third-party career pages, so they are
+    // not eligible for ads (AdSense low-value/scraped-content policy).
     jobsListing: {
-      enabled: true,
+      enabled: false,
       slot: environment.NEXT_PUBLIC_ADSENSE_SLOT_JOBS_LISTING?.trim() ?? "",
       interval: 6,
     },
@@ -73,7 +76,7 @@ export function canRenderAd(placement: AdPlacementName): boolean {
   return adsConfig.enabled && config.enabled && Boolean(config.slot);
 }
 
-const allowedRoutePrefixes = ["/blog", "/jobs"] as const;
+const allowedRoutePrefixes = ["/blog"] as const;
 
 export function isAdAllowed(pathname: string): boolean {
   const normalizedPathname =

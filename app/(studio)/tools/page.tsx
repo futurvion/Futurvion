@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "Free Online Tools",
-  "Explore free online tools from Futurvion. Generate QR codes and discover simple, powerful tools to make everyday tasks easier.",
+  "Free online tools from Futurvion: a QR code generator plus browser-based developer utilities for JSON, JWTs, cron expressions, regex, and Base64.",
   "/tools",
 );
 

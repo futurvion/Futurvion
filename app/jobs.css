@@ -99,6 +99,7 @@
 .job-detail-hero h1 { max-width: 950px; margin: 14px 0 8px; font-size: clamp(2.3rem,4.5vw,4.5rem); line-height: 1.08; }
 .job-detail-company { font-size: clamp(16px,1.4vw,19px); }
 .job-detail-hero .job-tags { margin: 20px 0 26px; }
+.job-source-note { max-width: 720px; margin: -8px 0 22px; color: rgba(255,255,255,.78); font-size: 14px; }
 .job-detail-hero .job-tags span { color: #fff; border-color: rgba(255,255,255,.35); }
 .job-detail-layout { display: grid; grid-template-columns: minmax(0,1fr) 300px; gap: clamp(40px, 8vw, 120px); }
 .job-detail-layout h2 { margin: 14px 0 25px; }

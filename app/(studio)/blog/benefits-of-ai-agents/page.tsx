@@ -3,6 +3,7 @@ import { InContentAd, SidebarAd } from "@/components/ads/ad-unit";
 import { canRenderAd } from "@/config/ads";
 import { BlogPostingJsonLd } from "@/components/shared/blog-posting-json-ld";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
+import { ArticleMeta } from "@/components/shared/article-meta";
 import { PageHero } from "@/components/shared/page-hero";
 import { siteStyles } from "@/config/styles";
 import { pageMetadata } from "@/lib/seo";
@@ -32,7 +33,9 @@ export default function AiAgentBusinessBenefitsPage() {
         ]}
       />
       <div className="blog-article-page blog-article-page-compact-title">
-        <PageHero eyebrow="AI and business" title={heading} />
+        <PageHero eyebrow="AI and business" title={heading}>
+          <ArticleMeta path={path} />
+        </PageHero>
       </div>
       <section className={`${siteStyles.pageSection} page-section`}>
         <div className={`${siteStyles.container} blog-article-layout${canRenderAd("blogSidebar") ? " blog-article-layout--with-sidebar" : ""}`}>

@@ -4,6 +4,7 @@ import { InContentAd, SidebarAd } from "@/components/ads/ad-unit";
 import { canRenderAd } from "@/config/ads";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { BlogPostingJsonLd } from "@/components/shared/blog-posting-json-ld";
+import { ArticleMeta } from "@/components/shared/article-meta";
 import { PageHero } from "@/components/shared/page-hero";
 import { siteStyles } from "@/config/styles";
 import { pageMetadata } from "@/lib/seo";
@@ -32,7 +33,9 @@ export default function AiAgentsArticlePage() {
         ]}
       />
       <div className="blog-article-page">
-        <PageHero eyebrow="AI fundamentals" title="What Are AI Agents?" />
+        <PageHero eyebrow="AI fundamentals" title="What Are AI Agents?">
+          <ArticleMeta path={path} />
+        </PageHero>
       </div>
       <section className={`${siteStyles.pageSection} page-section`}>
         <div className={`${siteStyles.container} blog-article-layout${canRenderAd("blogSidebar") ? " blog-article-layout--with-sidebar" : ""}`}>
