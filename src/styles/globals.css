@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./theme.css";
 @import "./redesign.css";
+@import "./route-loader.css";
 
 @theme inline {
   --color-background: var(--bg);

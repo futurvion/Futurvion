@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, type ComponentType } from "react";
+import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
 import { createRoot } from "react-dom/client";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -7,7 +7,6 @@ import { ScrollReveal } from "@/components/effects/reveal";
 import { AnalyticsConsent } from "@/features/analytics/components/analytics-consent";
 import { AdSenseScript } from "@/components/ads/adsense-script";
 import { ToolboxShell } from "@/features/toolbox/shell";
-import { adsConfig } from "@/config/ads";
 import { site } from "@/config/site";
 import { services } from "@/data/services";
 import { portfolio } from "@/data/portfolio";
@@ -16,6 +15,8 @@ import { tools, utilityOrigin } from "@/features/toolbox/catalog";
 import { paletteCss } from "@/config/palette";
 import { siteStyles } from "@/config/styles";
 import { JsonLd } from "@/components/shared/json-ld";
+import { RouteLoader } from "@/components/shared/route-loader";
+import { navigationStartEvent } from "@/components/shared/link";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { isUtilityHost, utilityRoute } from "@/src/routing";
 import "@/src/styles/globals.css";
@@ -61,6 +62,7 @@ function setMeta(path: string, title: string, description: string, noindex = fal
 }
 
 function App() {
+  const [pendingDestination, setPendingDestination] = useState<string | null>(null);
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   const utility = isUtilityHost(window.location.hostname, window.location.port);
   const utilityPage = utilityRoute(path);
@@ -86,6 +88,14 @@ function App() {
   else if (path === "/tools") page = <Tools />;
   else if (path === "/tools/qr-generator") page = <QrGenerator />;
   else page = <NotFound />;
+
+  useEffect(() => {
+    const onNavigationStart = (event: Event) => {
+      setPendingDestination((event as CustomEvent<string>).detail);
+    };
+    window.addEventListener(navigationStartEvent, onNavigationStart);
+    return () => window.removeEventListener(navigationStartEvent, onNavigationStart);
+  }, []);
 
   useEffect(() => {
     const service = services.find(item => path === `/services/${item.slug}`);
@@ -115,17 +125,18 @@ function App() {
 
   return <>
     <style dangerouslySetInnerHTML={{ __html: paletteCss() }} />
-    <Suspense fallback={<div className="page-enter" aria-live="polite">Loading…</div>}>
-      {utility ? <ToolboxShell>{page}</ToolboxShell> : <>
+      {utility ? <ToolboxShell><Suspense fallback={<RouteLoader />}>{page}</Suspense></ToolboxShell> : <>
         <JsonLd data={websiteJsonLd()} /><JsonLd data={organizationJsonLd()} />
         <a className={`${siteStyles.skipLink} skip-link`} href="#main-content">Skip to content</a>
         <ScrollProgress /><ScrollReveal /><Header />
-        <main id="main-content" className="page-enter">{page}</main>
+        <main id="main-content" className="page-enter" aria-busy={Boolean(pendingDestination) || undefined}>
+          <Suspense fallback={<RouteLoader />}>{page}</Suspense>
+        </main>
         <Footer />
-        <AnalyticsConsent enabled={Boolean(import.meta.env.VITE_GA_MEASUREMENT_ID || import.meta.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || import.meta.env.VITE_CLARITY_PROJECT_ID || import.meta.env.NEXT_PUBLIC_CLARITY_PROJECT_ID)} adsEnabled={adsConfig.enabled} />
+        <AnalyticsConsent enabled={Boolean(import.meta.env.VITE_GA_MEASUREMENT_ID || import.meta.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || import.meta.env.VITE_CLARITY_PROJECT_ID || import.meta.env.NEXT_PUBLIC_CLARITY_PROJECT_ID)} />
         {path.startsWith("/blog/") && <AdSenseScript />}
       </>}
-    </Suspense>
+    {pendingDestination && <RouteLoader destination={pendingDestination} overlay />}
   </>;
 }
 

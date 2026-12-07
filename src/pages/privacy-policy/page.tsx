@@ -3,7 +3,6 @@ import { PageHero } from "@/components/shared/page-hero";
 import { pageMetadata } from "@/lib/seo";
 import { siteStyles } from "@/config/styles";
 import { AnalyticsPreferencesButton } from "@/features/analytics/components/analytics-consent";
-import { adsConfig } from "@/config/ads";
 import { legalLastUpdated } from "@/config/legal";
 
 export const metadata = pageMetadata("Privacy policy", "How Futurvion handles email enquiries, browser tools, analytics, and advertising.", "/privacy-policy");
@@ -24,8 +23,8 @@ export default function PrivacyPage() {
         <h2>Analytics</h2>
         <p>When configured, Google Analytics and Microsoft Clarity may collect website usage information. Analytics are on by default unless you turn them off in privacy preferences. Your choice is saved in your browser. This version of the site does not run its former first-party analytics database endpoint.</p>
         <h2>Advertising</h2>
-        <p>When configured, Google AdSense may show ads on blog articles after you allow advertising. Rejecting advertising prevents the AdSense script from loading through this site. Advertising has a separate choice from analytics. Google and its partners may use cookies and similar technologies according to their policies. You can review <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from partner sites</a> and <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</p>
-        <AnalyticsPreferencesButton enabled={analyticsEnabled || adsConfig.enabled} />
+        <p>When configured, Google AdSense may show ads on blog articles. This site does not display its own advertising-choice popup or store an advertising preference. Any required regional consent message must be configured with the advertising provider. Google and its partners may use cookies and similar technologies according to their policies. You can review <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from partner sites</a> and <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>.</p>
+        <AnalyticsPreferencesButton enabled={analyticsEnabled} />
         <h2>Hosting</h2>
         <p>The hosting provider may process IP addresses, request paths, device information, and logs needed to serve and secure this website. External links and email apps have their own privacy practices.</p>
         <h2>Contact</h2>

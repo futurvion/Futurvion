@@ -40,7 +40,7 @@ describe("analytics helpers", () => {
     expect(clarity).not.toHaveBeenCalled();
   });
 
-  it("shows advertising controls without an initial analytics allow prompt", async () => {
+  it("does not show analytics preferences until requested", async () => {
     vi.stubGlobal("localStorage", { getItem: () => null });
     const { AnalyticsConsent } = await import(
       "@/features/analytics/components/analytics-consent"
@@ -49,13 +49,10 @@ describe("analytics helpers", () => {
     const { renderToStaticMarkup } = await import("react-dom/server");
 
     const markup = renderToStaticMarkup(
-      createElement(AnalyticsConsent, { enabled: true, adsEnabled: true }),
+      createElement(AnalyticsConsent, { enabled: true }),
     );
 
-    expect(markup).toContain("Reject advertising");
-    expect(markup).toContain("Allow advertising");
-    expect(markup).not.toContain("Allow analytics");
-    expect(markup).not.toContain("Reject analytics");
+    expect(markup).toBe("");
   });
 
   it("sends typed event names and only the supplied non-sensitive parameters", () => {

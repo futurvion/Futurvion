@@ -1,15 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { initializeThirdPartyAnalytics, trackPageView, updateThirdPartyConsent } from "@/lib/analytics";
-import { advertisingConsentChangedEvent, advertisingConsentKey } from "@/lib/ads-consent";
 
 const consentKey = "futurvion_analytics_consent";
 
-export function AnalyticsConsent({ enabled, adsEnabled = false }: { enabled: boolean; adsEnabled?: boolean }) {
+export function AnalyticsConsent({ enabled }: { enabled: boolean }) {
   const [choice, setChoice] = useState<"allow" | "deny">(() => {
     try { return localStorage.getItem(consentKey) === "deny" ? "deny" : "allow"; } catch { return "deny"; }
-  });
-  const [adsChoice, setAdsChoice] = useState<"allow" | "deny" | null>(() => {
-    try { const saved = localStorage.getItem(advertisingConsentKey); return saved === "allow" || saved === "deny" ? saved : null; } catch { return "deny"; }
   });
   const [preferencesOpen, setPreferencesOpen] = useState(false);
 
@@ -35,30 +31,20 @@ export function AnalyticsConsent({ enabled, adsEnabled = false }: { enabled: boo
     setPreferencesOpen(false);
   }, []);
 
-  const saveAds = useCallback((value: "allow" | "deny") => {
-    try { localStorage.setItem(advertisingConsentKey, value); } catch { value = "deny"; }
-    setAdsChoice(value);
-    window.dispatchEvent(new Event(advertisingConsentChangedEvent));
-    setPreferencesOpen(false);
-  }, []);
-
-  if (!enabled && !adsEnabled) return null;
-  const needsAdsChoice = adsEnabled && adsChoice === null;
-  if (!needsAdsChoice && !preferencesOpen) return null;
+  if (!enabled) return null;
+  if (!preferencesOpen) return null;
 
   return <section className="consent-banner" role="dialog" aria-labelledby="privacy-preferences-title" aria-describedby="privacy-preferences-copy">
     <div className="consent-banner-copy">
       <h2 id="privacy-preferences-title">Privacy choices</h2>
       <p id="privacy-preferences-copy">
-        {enabled && "Analytics are on by default and can be turned off here. "}
-        {adsEnabled && "Advertising on blog articles runs only if you allow it. "}
+        Analytics are on by default and can be turned off here.{" "}
         <a href="/privacy-policy">Read the privacy policy</a>
       </p>
     </div>
     <div className="consent-banner-actions">
-      {preferencesOpen && enabled && <button type="button" onClick={() => saveAnalytics(choice === "deny" ? "allow" : "deny")}>{choice === "deny" ? "Turn analytics on" : "Turn analytics off"}</button>}
-      {adsEnabled && <><button type="button" onClick={() => saveAds("deny")}>Reject advertising</button><button className="consent-allow-button" type="button" onClick={() => saveAds("allow")}>Allow advertising</button></>}
-      {preferencesOpen && <button type="button" onClick={() => setPreferencesOpen(false)}>Close</button>}
+      <button type="button" onClick={() => saveAnalytics(choice === "deny" ? "allow" : "deny")}>{choice === "deny" ? "Turn analytics on" : "Turn analytics off"}</button>
+      <button type="button" onClick={() => setPreferencesOpen(false)}>Close</button>
     </div>
   </section>;
 }

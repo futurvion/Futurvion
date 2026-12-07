@@ -1,5 +1,13 @@
 # Architectural decisions
 
+## Default-on advertising in the static site
+
+- **Date:** 2026-12-07.
+- **Decision:** When AdSense is configured and enabled, load it on eligible blog articles without any site advertising-choice popup or browser-stored advertising preference. Analytics preferences remain separate.
+- **Reason:** The owner requested default advertising and removal of the advertising popup code after seeing it flicker on reload.
+- **Deployment consequence:** The site does not determine visitor region or provide a certified CMP. Configure any required regional consent management before enabling AdSense for those visitors.
+- **Status:** Implemented locally; live ad serving and regional consent setup remain unverified.
+
 ## Static React/Vite migration
 
 - **Date:** 2026-12-07.
@@ -46,7 +54,7 @@ This record separates current code choices from historical approval. Dates and a
 - **Date:** Unknown.
 - **Decision:** Collect a small event set by default when analytics is configured, allow visitors to turn analytics off in privacy preferences, and pseudonymize grouping IDs on the server.
 - **Context/problem:** Measure site usage while limiting directly identifying data.
-- **Chosen approach:** Default to analytics enabled unless `localStorage` stores `deny`; retain an opt-out control, visitor ID in `localStorage`, session ID in `sessionStorage`, HMAC keys in the analytics handler, and coarse referrer/device categories. Advertising remains governed by a separate explicit choice.
+- **Chosen approach:** Default to analytics enabled unless `localStorage` stores `deny`; retain an opt-out control, visitor ID in `localStorage`, session ID in `sessionStorage`, HMAC keys in the analytics handler, and coarse referrer/device categories. Advertising had a separate explicit choice at the time; the current static site's default-on decision above supersedes it.
 - **Alternatives considered:** Unknown.
 - **Consequences/trade-offs:** Configured analytics starts without an affirmative visitor action; visitors can opt out in the privacy preferences UI. Direct API clients can still self-assert consent. No dashboard is provided. Jurisdiction-specific consent requirements must be reviewed before deployment.
 - **Status:** Implemented; legal review remains operator responsibility.

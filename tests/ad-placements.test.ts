@@ -4,10 +4,6 @@ import {
   listingAdPositions,
   shouldPlaceArticleAd,
 } from "@/lib/ad-placements";
-import {
-  advertisingConsentKey,
-  hasAdvertisingConsent,
-} from "@/lib/ads-consent";
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -120,28 +116,25 @@ describe("custom placement frequency", () => {
   });
 });
 
-describe("advertising consent", () => {
-  it("fails closed unless advertising consent was explicitly stored", () => {
-    vi.stubGlobal("window", {
-      localStorage: { getItem: () => null },
-    });
-
-    expect(hasAdvertisingConsent()).toBe(false);
-  });
-
-  it("recognizes the separate advertising opt-in", () => {
-    vi.stubGlobal("window", {
-      localStorage: {
-        getItem: (key: string) =>
-          key === advertisingConsentKey ? "allow" : null,
-      },
-    });
-
-    expect(hasAdvertisingConsent()).toBe(true);
-  });
-});
-
 describe("AdUnit rendering", () => {
+  it("renders a configured blog unit without an advertising preference", async () => {
+    vi.stubEnv("VITE_ADSENSE_ENABLED", "true");
+    vi.stubEnv("VITE_ADSENSE_CONSENT_READY", "true");
+    vi.stubEnv("VITE_ADSENSE_CLIENT_ID", "ca-pub-test");
+    vi.stubEnv("VITE_ADSENSE_SLOT_BLOG_CONTENT", "1234567890");
+    vi.stubGlobal("window", {
+      location: { pathname: "/blog/what-are-ai-agents" },
+      localStorage: { getItem: () => { throw new Error("Ad units should not read an advertising preference"); } },
+    });
+    vi.resetModules();
+    const { AdUnit } = await import("@/components/ads/ad-unit");
+    const { createElement } = await import("react");
+    const { renderToStaticMarkup } = await import("react-dom/server");
+
+    const markup = renderToStaticMarkup(createElement(AdUnit, { placement: "blogContent" }));
+    expect(markup).toContain('class="adsbygoogle"');
+  });
+
   it("omits a unit when the publisher configuration is disabled", async () => {
     vi.stubEnv("NEXT_PUBLIC_ADSENSE_ENABLED", "false");
     vi.resetModules();

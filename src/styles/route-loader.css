@@ -1,0 +1,112 @@
+.route-loader {
+  display: grid;
+  place-items: center;
+  min-height: 220px;
+  padding: 24px;
+  color: var(--ink);
+}
+
+.route-loader-overlay {
+  position: fixed;
+  z-index: 120;
+  right: 20px;
+  bottom: 20px;
+  width: min(320px, calc(100vw - 40px));
+  min-height: 0;
+  padding: 0;
+  pointer-events: none;
+  animation: route-loader-enter 180ms ease-out both;
+}
+
+.route-loader-frame {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 11px;
+  width: min(100%, 320px);
+  padding: 15px 16px 13px;
+  background: #fff;
+  border: 1px solid rgb(var(--line-base-rgb) / .18);
+}
+
+.route-loader-overlay .route-loader-frame {
+  box-shadow: 0 12px 32px rgb(var(--ink-rgb) / .13);
+}
+
+.route-loader-mark {
+  display: block;
+  width: 42px;
+  height: auto;
+  animation: route-loader-breathe 1.2s ease-in-out infinite;
+}
+
+.route-loader-message {
+  min-width: 0;
+}
+
+.route-loader-message span {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.route-loader-message strong {
+  display: block;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: var(--font-display), Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.route-loader-track {
+  grid-column: 1 / -1;
+  height: 2px;
+  overflow: hidden;
+  background: #dce8eb;
+}
+
+.route-loader-track span {
+  display: block;
+  width: 38%;
+  height: 100%;
+  background: var(--accent);
+  animation: route-loader-progress 1.1s ease-in-out infinite;
+}
+
+@keyframes route-loader-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes route-loader-breathe {
+  50% { transform: scale(1.05); }
+}
+
+@keyframes route-loader-progress {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(275%); }
+}
+
+@media (max-width: 600px) {
+  .route-loader-overlay {
+    right: 16px;
+    bottom: 16px;
+    width: min(320px, calc(100vw - 32px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-loader,
+  .route-loader * {
+    animation: none !important;
+  }
+}

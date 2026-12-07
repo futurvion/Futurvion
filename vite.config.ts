@@ -6,6 +6,5 @@ import { fileURLToPath } from "node:url";
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   envPrefix: ["VITE_", "NEXT_PUBLIC_"],
-  optimizeDeps: { noDiscovery: true },
   resolve: { alias: { "@": fileURLToPath(new URL("./", import.meta.url)) } },
 });

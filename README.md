@@ -30,7 +30,7 @@ The build writes prerendered marketing pages to `dist/` and the developer toolbo
 - Public pages: home, services, solutions, illustrative work, blog, tools, about, contact, privacy policy, and terms.
 - Free QR generator and six browser-only developer utilities. Serve `dist-utility/` on `utility.futurvion.in`; local development also recognizes `utility.localhost` and localhost port 3001.
 - The contact form validates fields and opens a prepared email draft. The visitor must send that email in their email app. There is no contact API or database.
-- Optional Google Analytics, Microsoft Clarity, and consent-gated AdSense on blog articles. Leave their variables empty to disable them.
+- Optional Google Analytics, Microsoft Clarity, and AdSense on blog articles. When configured, ads load on eligible articles without a site advertising-choice popup. Analytics preferences remain available from the privacy policy. Leave their variables empty to disable them.
 - The jobs board, admin panel, authentication, provider sync, resume matching, database, and server APIs have been removed from this codebase. Existing deployed database data is not modified by this migration.
 
 ## Configuration
