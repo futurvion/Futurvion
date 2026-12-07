@@ -10,7 +10,6 @@ import {
 } from "@/lib/ads-consent";
 
 afterEach(() => {
-  vi.unmock("next/navigation");
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
   vi.resetModules();
@@ -55,14 +54,12 @@ describe("AdSense configuration", () => {
     expect(config.placements.blogContent.enabled).toBe(true);
     expect(config.placements.blogContent.slot).toBe("");
     expect(config.placements.blogListing.interval).toBe(2);
-    expect(config.placements.jobsListing.interval).toBe(6);
   });
 
-  it("keeps listing pages and aggregated job content ad-free", () => {
+  it("keeps blog listing pages ad-free", () => {
     const config = createAdsConfig({});
 
     expect(config.placements.blogListing.enabled).toBe(false);
-    expect(config.placements.jobsListing.enabled).toBe(false);
     expect(config.placements.blogSidebar.enabled).toBe(true);
   });
 
@@ -148,7 +145,6 @@ describe("AdUnit rendering", () => {
   it("omits a unit when the publisher configuration is disabled", async () => {
     vi.stubEnv("NEXT_PUBLIC_ADSENSE_ENABLED", "false");
     vi.resetModules();
-    vi.doMock("next/navigation", () => ({ usePathname: () => "/blog" }));
     const { AdUnit } = await import("@/components/ads/ad-unit");
     const { createElement } = await import("react");
     const { renderToStaticMarkup } = await import("react-dom/server");
@@ -165,7 +161,6 @@ describe("AdUnit rendering", () => {
     vi.stubEnv("NEXT_PUBLIC_ADSENSE_CONSENT_READY", "true");
     vi.stubEnv("NEXT_PUBLIC_ADSENSE_CLIENT_ID", "ca-pub-test");
     vi.resetModules();
-    vi.doMock("next/navigation", () => ({ usePathname: () => "/blog" }));
     const { AdUnit } = await import("@/components/ads/ad-unit");
     const { createElement } = await import("react");
     const { renderToStaticMarkup } = await import("react-dom/server");

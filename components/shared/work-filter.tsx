@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowUpRight } from "lucide-react";
 import { siteStyles } from "@/config/styles";
 import { useState } from "react";

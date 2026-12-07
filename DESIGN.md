@@ -1,3 +1,5 @@
+> Current site: the React/Vite migration retained the public design. Historical jobs and admin notes below describe removed pages.
+
 # Futurvion design system
 
 The public site retains the original animated 3D particle-logo hero at the owner's request, with a typography-led design for the remaining sections: direct language, a confident full-width opening, and connected brand, experience, and systems expertise. Keep the existing full logo. Portfolio entries are illustrative concepts, never client proof.

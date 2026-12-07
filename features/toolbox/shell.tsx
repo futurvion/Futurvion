@@ -1,5 +1,5 @@
-import Link from "next/link";
-import Image from "next/image";
+import Link from "@/components/shared/link";
+import Image from "@/components/shared/image";
 import { HeaderSearch } from "./header-search";
 import { tools } from "./catalog";
 export function ToolboxShell({ children }: {

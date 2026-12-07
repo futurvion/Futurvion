@@ -19,6 +19,8 @@ futurvion-deploy*.tar.gz
 
 # production
 /build
+/dist/
+/dist-utility/
 
 # misc
 .DS_Store

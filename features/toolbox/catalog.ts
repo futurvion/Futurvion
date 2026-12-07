@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 export const utilityOrigin = "https://utility.futurvion.in";
 export const tools = [
     { slug: "json-formatter", name: "JSON Formatter", category: "Data Formatting", description: "Format, minify and validate JSON with a readable side-by-side workspace.", example: '{"project":"Futurvion","free":true,"tools":6}' },
@@ -9,7 +8,7 @@ export const tools = [
     { slug: "api-response-formatter", name: "API Response Formatter", category: "Data Formatting", description: "Make pasted JSON responses readable, with optional response metadata.", example: '{"status":"ok","data":[{"id":1,"name":"Example"}]}' },
 ] as const;
 export type Tool = typeof tools[number];
-export function utilityMetadata(title: string, description: string, path = ""): Metadata {
+export function utilityMetadata(title: string, description: string, path = "") {
     const url = utilityOrigin + path;
     return { metadataBase: new URL(utilityOrigin), title: `${title} | Futurvion Developer Tools`, description, alternates: { canonical: url }, openGraph: { title, description, url, siteName: "Futurvion Developer Tools", type: "website", images: [] }, twitter: { card: "summary", title, description, images: [] }, robots: { index: true, follow: true } };
 }

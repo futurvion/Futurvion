@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/lib/pathname";
 import {
   adsConfig,
   canRenderAd,
@@ -133,7 +133,7 @@ export function SidebarAd() {
 export function ListingAd({
   placement = "blogListing",
 }: {
-  placement?: "blogListing" | "jobsListing";
+  placement?: "blogListing";
 }) {
   return <AdUnit placement={placement} />;
 }

@@ -3,12 +3,6 @@ export type AnalyticsEventParameters = {
   contact_submit: Record<string, never>;
   service_view: { service_slug: string };
   cta_click: { cta_type: "header" | "primary" | "navigation" };
-  job_search: { filter_count: number };
-  job_filter: { filter_count: number };
-  job_view: { job_id: string };
-  apply_click: { job_id: string };
-  resume_match_start: Record<string, never>;
-  resume_match_complete: { result_count: number };
   tools_page_view: { tool_id: string };
   tool_card_click: { tool_id: string };
   qr_generator_open: { tool_id: string };

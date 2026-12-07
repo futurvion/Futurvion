@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { JsonLd } from "@/components/shared/json-ld";
 import { siteStyles } from "@/config/styles";
 import { breadcrumbJsonLd } from "@/lib/seo";

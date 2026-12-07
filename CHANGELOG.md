@@ -4,6 +4,8 @@ Only changes supported by the repository or Git history are listed. Unreleased e
 
 ## Unreleased
 
+- Replaced Next.js with a static React 19/Vite build. Preserved the public marketing pages and browser tools, generated separate prerendered studio and utility outputs with sitemaps, and removed the backend-dependent jobs board, admin panel, API handlers, Prisma schema, and server dependencies. Contact now opens an email draft that the visitor sends manually. Updated configuration and deployment documentation. Existing database data was not changed.
+
 - Addressed the AdSense "Low value content" rejection: ads now run only on original blog articles (jobs listing/details and the blog index are ad-free); aggregated job detail pages and illustrative work concepts are `noindex, follow` and removed from the sitemap; articles show an editorial byline with published/updated dates shared with `BlogPosting` JSON-LD and sitemap `lastmod` via `data/blog.ts`; added two original guides (reliable QR codes, small business website launch checklist); added usage guidance to the QR generator and changed its default margin to the standard four-module quiet zone; listed the six developer tools in `/tools`; job details now state the listing source and that Futurvion is not the employer; numbered lists in articles render their numbers.
 
 - Enabled standalone Linux builds for AWS SSH releases and documented isolated builds, candidate checks, PM2 activation, and filesystem rollback. Fixed the database DNS fallback to preserve successful all-address lookup results, preventing internal toolbox rewrites from hanging.

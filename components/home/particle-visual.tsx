@@ -1,6 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { lazy, Suspense } from "react";
 
-const Field = dynamic(() => import("./particle-field").then(m => m.ParticleField), { ssr: false });
-export function ParticleVisual() { return <Field />; }
+const Field = lazy(() => import("./particle-field").then(m => ({ default: m.ParticleField })));
+export function ParticleVisual() { return <Suspense fallback={null}><Field /></Suspense>; }

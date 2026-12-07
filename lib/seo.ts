@@ -1,11 +1,10 @@
-import type { Metadata } from "next";
 import { site } from "@/config/site";
 export function pageMetadata(
   title: string,
   description: string,
   path: string,
   openGraphType: "website" | "article" = "website",
-): Metadata {
+) {
   const url = `${site.url}${path}`;
   return {
     title,

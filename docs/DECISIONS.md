@@ -1,5 +1,16 @@
 # Architectural decisions
 
+## Static React/Vite migration
+
+- **Date:** 2026-12-07.
+- **Decision:** Replace the Next.js application with a static React/Vite build, prerender the marketing and toolbox routes into separate outputs, and remove the jobs, admin, database, and application API code.
+- **Reason:** The owner requested a React stack and said the backend-dependent jobs and admin pages are not needed for now.
+- **Contact consequence:** The enquiry form opens an email draft; it cannot report delivery or store a lead without a server.
+- **Deployment consequence:** The main and utility domains need static hosting, route fallback, HTTPS, and explicit handling for removed URLs. Existing database rows are untouched by the code change.
+- **Status:** Implemented locally; deployment remains pending.
+
+The Next.js, database, jobs, and admin decisions below are historical and superseded for the current codebase. They remain as a record of earlier implementation choices.
+
 ## Jobs portal persistence and scheduling
 
 - **Date:** 2026-10-22.
