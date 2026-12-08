@@ -108,6 +108,7 @@ function App() {
 
   useEffect(() => {
     const onNavigationStart = (event: Event) => {
+      window.scrollTo({ top: 0, behavior: "instant" });
       setPendingDestination((event as CustomEvent<string>).detail);
     };
     window.addEventListener(navigationStartEvent, onNavigationStart);
@@ -127,18 +128,18 @@ function App() {
 
   return <>
     <style dangerouslySetInnerHTML={{ __html: paletteCss() }} />
-      {utility ? <ToolboxShell><PageErrorBoundary><Suspense fallback={<RouteLoader />}>{page}</Suspense></PageErrorBoundary></ToolboxShell> : <>
+      {utility ? <ToolboxShell pendingDestination={pendingDestination}><PageErrorBoundary>{page}</PageErrorBoundary></ToolboxShell> : <>
         <JsonLd data={websiteJsonLd()} /><JsonLd data={organizationJsonLd()} />
         <a className={`${siteStyles.skipLink} skip-link`} href="#main-content">Skip to content</a>
         <ScrollProgress /><ScrollReveal /><Header />
-        <main id="main-content" className="page-enter" aria-busy={Boolean(pendingDestination) || undefined}>
-          <PageErrorBoundary><Suspense fallback={<RouteLoader />}>{page}</Suspense></PageErrorBoundary>
-        </main>
-        <Footer />
-        <AnalyticsConsent enabled={Boolean(import.meta.env.VITE_GA_MEASUREMENT_ID || import.meta.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || import.meta.env.VITE_CLARITY_PROJECT_ID || import.meta.env.NEXT_PUBLIC_CLARITY_PROJECT_ID)} />
-        {path.startsWith("/blog/") && <AdSenseScript />}
+        {pendingDestination ? <main id="main-content" aria-busy="true"><RouteLoader destination={pendingDestination} /></main> :
+          <Suspense fallback={<main id="main-content" aria-busy="true"><RouteLoader /></main>}>
+            <main id="main-content" className="page-enter"><PageErrorBoundary>{page}</PageErrorBoundary></main>
+            <Footer />
+            <AnalyticsConsent enabled={Boolean(import.meta.env.VITE_GA_MEASUREMENT_ID || import.meta.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || import.meta.env.VITE_CLARITY_PROJECT_ID || import.meta.env.NEXT_PUBLIC_CLARITY_PROJECT_ID)} />
+            {path.startsWith("/blog/") && <AdSenseScript />}
+          </Suspense>}
       </>}
-    {pendingDestination && <RouteLoader destination={pendingDestination} overlay />}
   </>;
 }
 

@@ -1,21 +1,25 @@
 .route-loader {
   display: grid;
   place-items: center;
-  min-height: 220px;
+  min-height: calc(100svh - 78px);
   padding: 24px;
   color: var(--ink);
 }
 
-.route-loader-overlay {
-  position: fixed;
-  z-index: 120;
-  right: 20px;
-  bottom: 20px;
-  width: min(320px, calc(100vw - 40px));
-  min-height: 0;
+.toolbox:has(.route-loader) .tb-sidebar {
+  display: none;
+}
+
+.toolbox:has(.route-loader) .tb-sheet {
+  grid-column: 1 / -1;
+  margin: 0;
   padding: 0;
-  pointer-events: none;
-  animation: route-loader-enter 180ms ease-out both;
+  border: 0;
+  border-radius: 0;
+}
+
+.toolbox .route-loader {
+  min-height: calc(100svh - 64px);
 }
 
 .route-loader-frame {
@@ -28,10 +32,6 @@
   padding: 15px 16px 13px;
   background: #fff;
   border: 1px solid rgb(var(--line-base-rgb) / .18);
-}
-
-.route-loader-overlay .route-loader-frame {
-  box-shadow: 0 12px 32px rgb(var(--ink-rgb) / .13);
 }
 
 .route-loader-mark {
@@ -82,9 +82,10 @@
   animation: route-loader-progress 1.1s ease-in-out infinite;
 }
 
-@keyframes route-loader-enter {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+@media (max-width: 850px) {
+  .route-loader {
+    min-height: calc(100svh - 70px);
+  }
 }
 
 @keyframes route-loader-breathe {
@@ -94,14 +95,6 @@
 @keyframes route-loader-progress {
   from { transform: translateX(-110%); }
   to { transform: translateX(275%); }
-}
-
-@media (max-width: 600px) {
-  .route-loader-overlay {
-    right: 16px;
-    bottom: 16px;
-    width: min(320px, calc(100vw - 32px));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
