@@ -2,10 +2,7 @@ import Link from "@/components/shared/link";
 import { ArrowUpRight } from "lucide-react";
 import { services } from "@/data/services";
 import { PageHero } from "@/components/shared/page-hero";
-import { pageMetadata } from "@/lib/seo";
 import { siteStyles } from "@/config/styles";
-
-export const metadata = pageMetadata("Services", "Explore branding, websites, custom software, automation, and digital growth services shaped around your business goals.", "/services");
 
 export default function ServicesPage() {
   return <><PageHero backLink={{ href: "/", label: "Back to home" }} visual="services" eyebrow="Our capabilities" title={<>Expertise,<br/>connected.</>}><p>From the way your business is seen to the systems that support it, our services help connect your next steps to your wider goals.</p><Link className={`${siteStyles.button} button button-primary ${siteStyles.buttonPrimary}`} href="/contact">Discuss your needs <ArrowUpRight size={17} aria-hidden="true"/></Link></PageHero>

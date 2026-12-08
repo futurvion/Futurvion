@@ -6,15 +6,12 @@ import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { ArticleMeta } from "@/components/shared/article-meta";
 import { PageHero } from "@/components/shared/page-hero";
 import { siteStyles } from "@/config/styles";
-import { pageMetadata } from "@/lib/seo";
 
 const title = "Benefits of AI Agents for Businesses";
 const heading = "Business Benefits of AI Agents";
 const description =
   "Explore practical business uses for AI agents, how to measure their value, and the integration, oversight, and cost trade-offs to plan for.";
 const path = "/blog/benefits-of-ai-agents";
-
-export const metadata = pageMetadata(title, description, path, "article");
 
 export default function AiAgentBusinessBenefitsPage() {
   return (

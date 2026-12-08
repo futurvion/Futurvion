@@ -1,5 +1,12 @@
 # Architectural decisions
 
+## Search indexing rules for the static site
+
+- **Date:** 2026-12-08.
+- **Decision:** Keep page titles, descriptions, and indexing flags in one registry (`lib/route-meta.ts`), read by both the browser and the prerender. Illustrative work pages (`/work` and `/work/*`) stay `noindex, follow` and out of the sitemap. Unknown URLs return a prerendered `noindex` 404 page with HTTP 404, and removed `/jobs`, `/admin`, and `/api` URLs return 410.
+- **Reason:** The React migration left the per-page metadata in unused Next.js exports, published one-line generic descriptions, and indexed `/work` again, reversing the 2026-11-30 decision. A home-page fallback for unknown URLs creates soft-404s.
+- **Status:** Implemented and checked locally; the host configuration needs to be applied when deploying.
+
 ## Default-on advertising in the static site
 
 - **Date:** 2026-12-07.

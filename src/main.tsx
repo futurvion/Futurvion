@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
+import { Component, lazy, Suspense, useEffect, useState, type ComponentType, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
@@ -10,14 +10,14 @@ import { ToolboxShell } from "@/features/toolbox/shell";
 import { site } from "@/config/site";
 import { services } from "@/data/services";
 import { portfolio } from "@/data/portfolio";
-import { blogArticles } from "@/data/blog";
-import { tools, utilityOrigin } from "@/features/toolbox/catalog";
+import { tools, utilityHomeMeta, utilityOrigin, utilityPrivacyMeta } from "@/features/toolbox/catalog";
 import { paletteCss } from "@/config/palette";
 import { siteStyles } from "@/config/styles";
 import { JsonLd } from "@/components/shared/json-ld";
 import { RouteLoader } from "@/components/shared/route-loader";
 import { navigationStartEvent } from "@/components/shared/link";
 import { organizationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { fullTitle, notFoundMeta, robotsContent, studioRouteMeta, type RouteMeta } from "@/lib/route-meta";
 import { isUtilityHost, utilityRoute } from "@/src/routing";
 import "@/src/styles/globals.css";
 import "@/features/toolbox/toolbox.css";
@@ -49,16 +49,33 @@ const articles: Record<string, ComponentType> = {
   "/blog/small-business-website-launch-checklist": lazy(() => import("@/src/pages/blog/small-business-website-launch-checklist/page")),
 };
 
-function setMeta(path: string, title: string, description: string, noindex = false, origin = site.url) {
-  document.title = title === site.name ? site.seo.title : `${title} | ${site.name}`;
+function setMeta(route: RouteMeta, origin = site.url) {
+  document.title = fullTitle(route);
   const descriptionTag = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-  if (descriptionTag) descriptionTag.content = description;
+  if (descriptionTag) descriptionTag.content = route.description;
   let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.append(canonical); }
-  canonical.href = `${origin}${path}`;
+  if (route === notFoundMeta) canonical?.remove();
+  else {
+    if (!canonical) { canonical = document.createElement("link"); canonical.rel = "canonical"; document.head.append(canonical); }
+    canonical.href = `${origin}${route.path}`;
+  }
   let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
   if (!robots) { robots = document.createElement("meta"); robots.name = "robots"; document.head.append(robots); }
-  robots.content = noindex || origin.endsWith(".example") ? "noindex, follow" : "index, follow";
+  robots.content = robotsContent(route.noindex, origin);
+}
+
+// Keeps the header and footer usable if a page or a third-party script throws while rendering.
+class PageErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+  componentDidCatch(error: unknown) { console.error(error); }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return <section className={`${siteStyles.pageSection} page-section`} role="alert"><div className={siteStyles.container}>
+      <h1>This page could not load.</h1>
+      <p>Please <a href={window.location.href}>reload the page</a> or <a href="/">return home</a>.</p>
+    </div></section>;
+  }
 }
 
 function App() {
@@ -98,39 +115,24 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const service = services.find(item => path === `/services/${item.slug}`);
-    const project = portfolio.find(item => path === `/work/${item.slug}`);
-    const article = blogArticles.find(item => item.path === path);
-    const staticMeta: Record<string, [string, string]> = {
-      "/services": ["Services", "Explore Futurvion's digital services."],
-      "/solutions": ["Solutions", "Digital solutions for business."],
-      "/work": ["Work", "Illustrative concepts from Futurvion."],
-      "/about": ["About", "Learn about Futurvion's approach."],
-      "/contact": ["Contact", "Start a conversation with Futurvion."],
-      "/blog": ["Blog", "Practical guides from Futurvion."],
-      "/privacy-policy": ["Privacy policy", "How Futurvion handles website data."],
-      "/terms": ["Terms and conditions", "Terms for using Futurvion's website."],
-      "/tools": ["Free tools", "Free browser-based tools from Futurvion."],
-      "/tools/qr-generator": ["QR code generator", "Generate QR codes in your browser."],
-    };
     const utilityTool = tools.find(item => path === `/tools/${item.slug}`);
-    if (utility) setMeta(path, utilityTool?.name || (path === "/privacy" ? "Privacy & data handling" : "Free Developer Tools"), utilityTool?.description || "Free browser-based developer tools.", !["/", "/privacy"].includes(path) && !utilityTool, utilityOrigin);
-    else if (service) setMeta(path, service.title, service.intro);
-    else if (project) setMeta(path, `${project.title} — illustrative concept`, project.summary, true);
-    else if (article) setMeta(path, article.title, article.description);
-    else if (path === "/") setMeta(path, site.name, site.seo.description);
-    else if (staticMeta[path]) setMeta(path, ...staticMeta[path]);
-    else setMeta(path, "Page not found", "The requested page is unavailable.", true);
-  }, [path, utility]);
+    if (utility) {
+      if (utilityPage === "home") setMeta({ path, ...utilityHomeMeta }, utilityOrigin);
+      else if (utilityPage === "privacy") setMeta({ path, ...utilityPrivacyMeta }, utilityOrigin);
+      else if (utilityTool) setMeta({ path, title: utilityTool.name, description: utilityTool.description }, utilityOrigin);
+      else setMeta(notFoundMeta, utilityOrigin);
+      document.title = document.title.replace(/\| Futurvion$/, "| Futurvion Developer Tools");
+    } else setMeta(studioRouteMeta(path) ?? notFoundMeta);
+  }, [path, utility, utilityPage]);
 
   return <>
     <style dangerouslySetInnerHTML={{ __html: paletteCss() }} />
-      {utility ? <ToolboxShell><Suspense fallback={<RouteLoader />}>{page}</Suspense></ToolboxShell> : <>
+      {utility ? <ToolboxShell><PageErrorBoundary><Suspense fallback={<RouteLoader />}>{page}</Suspense></PageErrorBoundary></ToolboxShell> : <>
         <JsonLd data={websiteJsonLd()} /><JsonLd data={organizationJsonLd()} />
         <a className={`${siteStyles.skipLink} skip-link`} href="#main-content">Skip to content</a>
         <ScrollProgress /><ScrollReveal /><Header />
         <main id="main-content" className="page-enter" aria-busy={Boolean(pendingDestination) || undefined}>
-          <Suspense fallback={<RouteLoader />}>{page}</Suspense>
+          <PageErrorBoundary><Suspense fallback={<RouteLoader />}>{page}</Suspense></PageErrorBoundary>
         </main>
         <Footer />
         <AnalyticsConsent enabled={Boolean(import.meta.env.VITE_GA_MEASUREMENT_ID || import.meta.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || import.meta.env.VITE_CLARITY_PROJECT_ID || import.meta.env.NEXT_PUBLIC_CLARITY_PROJECT_ID)} />

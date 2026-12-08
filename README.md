@@ -23,7 +23,7 @@ npm test
 npm run build
 ```
 
-The build writes prerendered marketing pages to `dist/` and the developer toolbox to `dist-utility/`. Each output includes its own assets, `sitemap.xml`, and `robots.txt`. Configure a fallback to `index.html` for unknown client routes and return an appropriate 404 or 410 for removed `/jobs`, `/admin`, and `/api` URLs at the host. See [deployment](docs/DEPLOYMENT.md).
+The build writes prerendered marketing pages to `dist/` and the developer toolbox to `dist-utility/`. Each output includes its own assets, `sitemap.xml`, and `robots.txt`. Serve the generated `404.html` with HTTP 404 for unknown URLs (not a fallback to `index.html`) and return 410 for removed `/jobs`, `/admin`, and `/api` URLs at the host. See [deployment](docs/DEPLOYMENT.md).
 
 ## Current features
 

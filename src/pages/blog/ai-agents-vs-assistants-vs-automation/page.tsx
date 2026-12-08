@@ -6,15 +6,12 @@ import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { ArticleMeta } from "@/components/shared/article-meta";
 import { PageHero } from "@/components/shared/page-hero";
 import { siteStyles } from "@/config/styles";
-import { pageMetadata } from "@/lib/seo";
 
 const title = "AI Agents vs AI Assistants vs AI Automation";
 const heading = "AI Agents, Assistants & Automation";
 const description =
   "Understand AI assistants, AI agents, and traditional automation, compare their control and workflow trade-offs, and choose a suitable approach.";
 const path = "/blog/ai-agents-vs-assistants-vs-automation";
-
-export const metadata = pageMetadata(title, description, path, "article");
 
 export default function AiAgentsAssistantsAutomationPage() {
   return (

@@ -1,13 +1,6 @@
 import Link from "@/components/shared/link";
 import { QRGenerator } from "@/components/tools/qr-generator";
 import { siteStyles } from "@/config/styles";
-import { pageMetadata } from "@/lib/seo";
-
-export const metadata = pageMetadata(
-  "Free QR Code Generator Online",
-  "Create free QR codes for websites, text, Wi‑Fi, email, phone numbers, SMS, and contacts. Customize and download QR codes in PNG and SVG formats.",
-  "/tools/qr-generator",
-);
 
 const codeTypes: [string, string][] = [
   ["URL / Website", "Opens a web page. The most flexible choice, because you can update the page without reprinting the code."],

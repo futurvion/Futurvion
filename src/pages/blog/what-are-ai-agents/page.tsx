@@ -7,14 +7,11 @@ import { BlogPostingJsonLd } from "@/components/shared/blog-posting-json-ld";
 import { ArticleMeta } from "@/components/shared/article-meta";
 import { PageHero } from "@/components/shared/page-hero";
 import { siteStyles } from "@/config/styles";
-import { pageMetadata } from "@/lib/seo";
 
 const title = "What Are AI Agents? A Practical Business Guide";
 const description =
   "Learn what AI agents are, how they work, where businesses may use them, and how to weigh integrations, security, oversight, and operating costs.";
 const path = "/blog/what-are-ai-agents";
-
-export const metadata = pageMetadata(title, description, path, "article");
 
 export default function AiAgentsArticlePage() {
   return (

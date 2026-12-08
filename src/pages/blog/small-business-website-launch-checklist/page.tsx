@@ -6,7 +6,6 @@ import { BlogPostingJsonLd } from "@/components/shared/blog-posting-json-ld";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { PageHero } from "@/components/shared/page-hero";
 import { siteStyles } from "@/config/styles";
-import { pageMetadata } from "@/lib/seo";
 
 const title = "Small Business Website Launch Checklist";
 const heading = "Website Launch Checklist";
@@ -14,8 +13,6 @@ const description =
   "A step-by-step pre-launch and post-launch checklist covering content, forms, mobile layout, speed, search setup, privacy, security, and redirects.";
 const path = "/blog/small-business-website-launch-checklist";
 const totalSections = 11;
-
-export const metadata = pageMetadata(title, description, path, "article");
 
 export default function WebsiteLaunchChecklistPage() {
   return (

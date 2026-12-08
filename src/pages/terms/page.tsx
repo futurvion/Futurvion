@@ -1,15 +1,8 @@
 import Link from "@/components/shared/link";
 import { site } from "@/config/site";
 import { PageHero } from "@/components/shared/page-hero";
-import { pageMetadata } from "@/lib/seo";
 import { siteStyles } from "@/config/styles";
 import { legalLastUpdated } from "@/config/legal";
-
-export const metadata = pageMetadata(
-  "Terms and conditions",
-  "Terms and conditions for using the Futurvion website, articles, and free tools.",
-  "/terms",
-);
 
 export default function TermsPage() {
   return (

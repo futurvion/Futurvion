@@ -189,7 +189,7 @@ h3 { font-size: 1.45rem; }
 .page-intro-grid { display: grid; grid-template-columns: .83fr 1.17fr; gap: 70px; }
 .page-intro-grid h2 { margin-top: 15px; }
 .page-intro-grid p { font-size: 17px; margin-bottom: 18px; }
-.page-section > .site-container > h2 { margin: 17px 0 38px; }
+.page-section > .site-container:not(.content-prose) > h2 { margin: 17px 0 38px; }
 .capability-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0 25px; border-bottom: 1px solid var(--line); }
 .capability-card { padding: 26px 0 33px; border-top: 1px solid var(--line); }
 .capability-card span { display: inline-block; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .1em; margin-bottom: 26px; }
@@ -235,7 +235,15 @@ h3 { font-size: 1.45rem; }
 .blog-architecture-figure figcaption { margin-top: 10px; font-size: 14px; }
 .content-prose a, .contact-aside a:not(.button) { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .blog-list { display: grid; gap: 28px; max-width: 1000px; }
-.blog-article-layout { display: grid; grid-template-columns: minmax(0, 850px); justify-content: center; }
+/* When the container itself is the prose or list, keep its full width so the left edge matches the hero,
+   and limit the line length on the children instead of centering a narrower container. */
+.site-container.content-prose, .site-container.blog-list { max-width: none; }
+.site-container.content-prose > * { max-width: 850px; }
+.site-container.blog-list > * { max-width: 1000px; }
+/* Start-aligned so the article text lines up with the breadcrumbs and title above it. */
+.blog-article-layout { display: grid; grid-template-columns: minmax(0, 850px); justify-content: start; }
+/* The hero and the article share a background; avoid stacking both paddings into one large gap. */
+.blog-article-page + .page-section, .inner-hero + .page-section:has(> .content-prose) { padding-top: clamp(8px, 2vw, 24px); }
 .blog-article-layout .blog-article { width: 100%; }
 .blog-article-sidebar { display: none; }
 .ad-unit { min-width: 0; max-width: 100%; margin: 34px auto; padding: 14px; color: var(--muted); }
@@ -245,6 +253,11 @@ h3 { font-size: 1.45rem; }
 .ad-unit--blogListing { width: 100%; max-width: 1000px; }
 .ad-unit--blogSidebar { display: none; }
 .blog-article-page .inner-hero-copy { animation: none; }
+@media (max-width: 760px) {
+  /* Wide comparison tables scroll sideways on phones; say so and keep the caption on screen. */
+  .content-prose [role="region"][tabindex]::before { content: "Swipe sideways to see the full table →" / ""; position: sticky; left: 0; display: block; margin-bottom: 8px; color: var(--muted); font-size: 13px; }
+  .content-prose [role="region"][tabindex] caption { max-width: calc(100vw - 36px); }
+}
 .blog-breadcrumbs { padding-top: 20px; padding-bottom: 12px; }
 .blog-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; color: var(--muted); font-size: 14px; }
 .blog-breadcrumbs li { display: flex; align-items: center; gap: 8px; }

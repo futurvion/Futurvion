@@ -6,15 +6,12 @@ import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { ArticleMeta } from "@/components/shared/article-meta";
 import { PageHero } from "@/components/shared/page-hero";
 import { siteStyles } from "@/config/styles";
-import { pageMetadata } from "@/lib/seo";
 
 const title = "AI Agents vs AI Chatbots: What Is the Difference?";
 const heading = "AI Agents vs Chatbots";
 const description =
   "Compare AI chatbots and AI agents by task complexity, tools, integrations, autonomy, oversight, maintenance, and cost to choose a suitable approach.";
 const path = "/blog/ai-agents-vs-chatbots";
-
-export const metadata = pageMetadata(title, description, path, "article");
 
 export default function AiAgentsVsChatbotsPage() {
   return (

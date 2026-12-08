@@ -8,7 +8,6 @@ export const tools = [
     { slug: "api-response-formatter", name: "API Response Formatter", category: "Data Formatting", description: "Make pasted JSON responses readable, with optional response metadata.", example: '{"status":"ok","data":[{"id":1,"name":"Example"}]}' },
 ] as const;
 export type Tool = typeof tools[number];
-export function utilityMetadata(title: string, description: string, path = "") {
-    const url = utilityOrigin + path;
-    return { metadataBase: new URL(utilityOrigin), title: `${title} | Futurvion Developer Tools`, description, alternates: { canonical: url }, openGraph: { title, description, url, siteName: "Futurvion Developer Tools", type: "website", images: [] }, twitter: { card: "summary", title, description, images: [] }, robots: { index: true, follow: true } };
-}
+// Titles and descriptions for the toolbox host, used by the browser and the prerender.
+export const utilityHomeMeta = { title: "Free Developer Tools", description: "Free browser-based JSON, JWT, cron, regex, Base64 and API response utilities. No login required." };
+export const utilityPrivacyMeta = { title: "Privacy & data handling", description: "How Futurvion Developer Tools handles your browser workspace and ordinary hosting requests." };

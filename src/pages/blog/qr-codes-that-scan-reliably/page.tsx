@@ -6,7 +6,6 @@ import { BlogPostingJsonLd } from "@/components/shared/blog-posting-json-ld";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { PageHero } from "@/components/shared/page-hero";
 import { siteStyles } from "@/config/styles";
-import { pageMetadata } from "@/lib/seo";
 
 const title = "How to Make QR Codes That Scan Reliably";
 const heading = "QR Codes That Scan Reliably";
@@ -14,8 +13,6 @@ const description =
   "Choose the right QR content, size, contrast, quiet zone, and error correction, then test print and screen codes before they reach customers.";
 const path = "/blog/qr-codes-that-scan-reliably";
 const totalSections = 11;
-
-export const metadata = pageMetadata(title, description, path, "article");
 
 export default function QrCodesThatScanReliablyPage() {
   return (

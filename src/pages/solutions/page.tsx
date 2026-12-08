@@ -1,10 +1,7 @@
 import Link from "@/components/shared/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/shared/page-hero";
-import { pageMetadata } from "@/lib/seo";
 import { siteStyles } from "@/config/styles";
-
-export const metadata = pageMetadata("Solutions by business type", "Explore practical brand, website, software, and automation opportunities for different businesses.", "/solutions");
 
 const sectors = [
   ["retail", "Retail businesses", "Build a recognizable store presence, make products easier to discover, and connect online enquiries or sales to your operations."],

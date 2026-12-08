@@ -1,12 +1,9 @@
 import Link from "@/components/shared/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/shared/page-hero";
-import { pageMetadata } from "@/lib/seo";
 import { siteStyles } from "@/config/styles";
 import { site } from "@/config/site";
 import { services } from "@/data/services";
-
-export const metadata = pageMetadata("About", "Learn how Futurvion connects brand strategy, digital experiences, and technology around business goals.", "/about");
 
 const principles: [string, string][] = [
   ["Understand before building", "We start with your goals, customers, and current tools so the work solves the right problem."],

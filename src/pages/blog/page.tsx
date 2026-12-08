@@ -3,7 +3,6 @@ import { ArrowUpRight } from "lucide-react";
 import { ListingAd } from "@/components/ads/ad-unit";
 import { Breadcrumbs } from "@/components/shared/breadcrumbs";
 import { PageHero } from "@/components/shared/page-hero";
-import { pageMetadata } from "@/lib/seo";
 import { siteStyles } from "@/config/styles";
 import { adsConfig, canRenderAd } from "@/config/ads";
 import { listingAdPositions } from "@/lib/ad-placements";
@@ -11,12 +10,6 @@ import { Fragment } from "react";
 import { blogArticles, formatArticleDate } from "@/data/blog";
 
 const articles = blogArticles;
-
-export const metadata = pageMetadata(
-  "AI and Business Technology Insights",
-  "Practical guides for business owners and teams on AI agents, automation, websites, and everyday digital tools—from use cases and trade-offs to launch checklists.",
-  "/blog",
-);
 
 export default function BlogsPage() {
   const adPositions = canRenderAd("blogListing")
