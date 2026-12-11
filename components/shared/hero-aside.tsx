@@ -1,5 +1,5 @@
-﻿import Image from "next/image";
-import Link from "next/link";
+﻿import Image from "@/components/shared/image";
+import Link from "@/components/shared/link";
 import { ArrowUpRight } from "lucide-react";
 import { ConceptArtwork } from "@/components/shared/concept-artwork";
 import { portfolio } from "@/data/portfolio";

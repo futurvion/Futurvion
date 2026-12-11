@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useIsPresent, useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";

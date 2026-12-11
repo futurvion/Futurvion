@@ -1,9 +1,12 @@
-import Link from "next/link";
-import Image from "next/image";
+import Link from "@/components/shared/link";
+import Image from "@/components/shared/image";
 import { HeaderSearch } from "./header-search";
 import { tools } from "./catalog";
-export function ToolboxShell({ children }: {
+import { Suspense } from "react";
+import { RouteLoader } from "@/components/shared/route-loader";
+export function ToolboxShell({ children, pendingDestination = null }: {
     children: React.ReactNode;
+    pendingDestination?: string | null;
 }) {
     return (
         <div className="toolbox">
@@ -34,6 +37,7 @@ export function ToolboxShell({ children }: {
                 <Link href="/privacy">Privacy & data handling</Link>
             </aside>
             <main id="toolbox-main" className="tb-sheet">
+                {pendingDestination ? <RouteLoader destination={pendingDestination} /> : <Suspense fallback={<RouteLoader />}>
                 {children}
                 <AdSlot placement="tool-bottom" />
                 <footer className="tb-footer">
@@ -41,6 +45,7 @@ export function ToolboxShell({ children }: {
                     <Link href="/privacy">Privacy</Link>
                     <Link href="/">Browse tools</Link>
                 </footer>
+                </Suspense>}
             </main>
         </div>
     );

@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, ChevronDown } from "lucide-react";
 import { services } from "@/data/services";
 import { site } from "@/config/site";
 import { siteStyles } from "@/config/styles";
+import { buildEnquiryMailto } from "@/lib/contact-email";
 
 type SelectOption = {
   label: string;
@@ -210,8 +211,7 @@ const budgetOptions = [
 ];
 
 export function ContactForm({ initialService = "" }: { initialService?: string }) {
-  const [state, setState] = useState<"idle" | "sending" | "success" | "error" | "unavailable">("idle");
-  const [message, setMessage] = useState("");
+  const [emailOpened, setEmailOpened] = useState(false);
   const [service, setService] = useState(initialService);
   const [budget, setBudget] = useState("");
   const [errors, setErrors] = useState<ContactErrors>({});
@@ -233,7 +233,7 @@ export function ContactForm({ initialService = "" }: { initialService?: string }
     if (touched[field]) validateField(field, form);
   }
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
+  function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const nextErrors: ContactErrors = {};
@@ -256,27 +256,8 @@ export function ContactForm({ initialService = "" }: { initialService?: string }
     setErrors({});
 
     const data = Object.fromEntries(new FormData(form).entries());
-    setState("sending");
-    setMessage("");
-    try {
-      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      const result = await response.json();
-      if (response.ok) {
-        setState("success");
-        form.reset();
-        setService("");
-        setBudget("");
-        setErrors({});
-        setTouched({});
-        window.dispatchEvent(new Event("futurvion:conversion"));
-        return;
-      }
-      setState(response.status === 503 ? "unavailable" : "error");
-      setMessage(result.message || "Please review your details and try again.");
-    } catch {
-      setState("unavailable");
-      setMessage("The form is unavailable right now. Please contact us by email.");
-    }
+    setEmailOpened(true);
+    window.location.href = buildEnquiryMailto(data, site.email);
   }
 
   return <form className="contact-form" data-clarity-mask="True" noValidate onSubmit={submit}>
@@ -338,8 +319,7 @@ export function ContactForm({ initialService = "" }: { initialService?: string }
       {errors.consent && <span className="field-error" id="contact-consent-error" role="alert">{errors.consent}</span>}
     </div>
     <div className="honeypot" aria-hidden="true"><label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
-    <div className="form-bottom"><button className={`${siteStyles.button} button button-primary ${siteStyles.buttonPrimary}`} type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send your enquiry"}<ArrowUpRight size={18}/></button><span>We&apos;ll use your details only to respond to this enquiry.</span></div>
-    {state === "success" && <p role="status" className="form-status success">Your enquiry was received. Thank you for reaching out.</p>}
-    {(state === "error" || state === "unavailable") && <p role="alert" className="form-status error">{message} {state === "unavailable" && <>You can <a href={`mailto:${site.email}`}>open your email app</a> instead.</>}</p>}
+    <div className="form-bottom"><button className={`${siteStyles.button} button button-primary ${siteStyles.buttonPrimary}`} type="submit">Open email draft<ArrowUpRight size={18}/></button><span>Review and send the message in your email app.</span></div>
+    {emailOpened && <p role="status" className="form-status success">Your email app should open with a prepared message. Please send it there to complete your enquiry.</p>}
   </form>;
 }

@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowUpRight, Braces, Binary, Clock, Regex, FileJson, KeyRound } from "lucide-react";
 import { tools } from "./catalog";
 const icons = [Braces, KeyRound, Clock, Regex, Binary, FileJson];

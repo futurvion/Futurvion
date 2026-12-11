@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import type { CSSProperties } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/lib/pathname";
 import {
   adsConfig,
   canRenderAd,
@@ -10,10 +10,6 @@ import {
   type AdPlacementName,
 } from "@/config/ads";
 import { adsenseReadyEvent } from "@/components/ads/adsense-script";
-import {
-  advertisingConsentChangedEvent,
-  hasAdvertisingConsent,
-} from "@/lib/ads-consent";
 import { shouldPlaceArticleAd } from "@/lib/ad-placements";
 
 declare global {
@@ -26,6 +22,17 @@ declare global {
 
 const initializedUnits = new WeakSet<HTMLElement>();
 
+// Matches the `min-width: 1101px` rule in src/styles/theme.css that shows the article sidebar.
+const desktopQuery = "(min-width: 1101px)";
+
+function subscribeToDesktop(onChange: () => void) {
+  const query = window.matchMedia(desktopQuery);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
+}
+
+const matchesDesktop = () => window.matchMedia(desktopQuery).matches;
+
 type AdUnitProps = {
   placement: AdPlacementName;
   className?: string;
@@ -36,23 +43,15 @@ export function AdUnit({ placement, className = "", style }: AdUnitProps) {
   const pathname = usePathname();
   const elementRef = useRef<HTMLModElement>(null);
   const placementConfig = adsConfig.placements[placement];
-  const [consent, setConsent] = useState(false);
   const routeAllowed = isAdAllowed(pathname);
-
-  useEffect(() => {
-    const updateConsent = () => setConsent(hasAdvertisingConsent());
-    updateConsent();
-    window.addEventListener(advertisingConsentChangedEvent, updateConsent);
-    return () =>
-      window.removeEventListener(
-        advertisingConsentChangedEvent,
-        updateConsent,
-      );
-  }, []);
+  const isDesktop = useSyncExternalStore(subscribeToDesktop, matchesDesktop, () => false);
+  // A hidden <ins> has no width, which makes adsbygoogle.push() throw. Only mount
+  // desktop-only placements when they are visible.
+  const visible = !("desktopOnly" in placementConfig && placementConfig.desktopOnly) || isDesktop;
 
   useEffect(() => {
     const element = elementRef.current;
-    if (!consent || !routeAllowed || !element || !canRenderAd(placement)) {
+    if (!routeAllowed || !visible || !element || !canRenderAd(placement)) {
       return;
     }
 
@@ -66,18 +65,23 @@ export function AdUnit({ placement, className = "", style }: AdUnitProps) {
       }
 
       initializedUnits.add(element);
-      window.adsbygoogle.push({});
+      try {
+        window.adsbygoogle.push({});
+      } catch (error) {
+        // An ad failure must never unmount the article that contains it.
+        console.warn("AdSense could not fill this ad unit.", error);
+      }
     };
 
     if (window.__futurvionAdSenseReady) initialize();
     window.addEventListener(adsenseReadyEvent, initialize);
 
     return () => window.removeEventListener(adsenseReadyEvent, initialize);
-  }, [consent, pathname, placement, routeAllowed]);
+  }, [pathname, placement, routeAllowed, visible]);
 
   if (
-    !consent ||
     !routeAllowed ||
+    !visible ||
     !canRenderAd(placement) ||
     !placementConfig.slot
   ) {
@@ -133,7 +137,7 @@ export function SidebarAd() {
 export function ListingAd({
   placement = "blogListing",
 }: {
-  placement?: "blogListing" | "jobsListing";
+  placement?: "blogListing";
 }) {
   return <AdUnit placement={placement} />;
 }

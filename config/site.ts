@@ -16,7 +16,7 @@ export interface SiteConfig {
 
 // Match the primary domain configured in Vercel even when the optional env var is unset.
 const configuredSiteUrl = new URL(
-  process.env.NEXT_PUBLIC_SITE_URL || "https://futurvion.in",
+  import.meta.env.VITE_SITE_URL || import.meta.env.NEXT_PUBLIC_SITE_URL || "https://futurvion.in",
 );
 configuredSiteUrl.hostname = configuredSiteUrl.hostname.replace(/^www\./, "");
 
@@ -28,11 +28,11 @@ export const site: SiteConfig = {
 
   url: configuredSiteUrl.origin,
 
-  email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "futurvion@gmail.com",
+  email: import.meta.env.VITE_BUSINESS_EMAIL || import.meta.env.NEXT_PUBLIC_BUSINESS_EMAIL || "futurvion@gmail.com",
 
   logo: "/Logo%20with%20Full%20Name.png",
 
-  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || undefined,
+  bookingUrl: import.meta.env.VITE_BOOKING_URL || import.meta.env.NEXT_PUBLIC_BOOKING_URL || undefined,
 
   socials: [
     {
@@ -49,7 +49,6 @@ export const site: SiteConfig = {
     { label: "Work", href: "/work" },
     { label: "Tools", href: "/tools" },
     { label: "Blogs", href: "/blog" },
-    { label: "Jobs", href: "/jobs" },
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
   ],

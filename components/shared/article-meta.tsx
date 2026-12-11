@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { blogArticleByPath, blogAuthor, formatArticleDate } from "@/data/blog";
 
 /** Visible byline with publication and review dates from the blog registry. */

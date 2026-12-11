@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
+import Image from "@/components/shared/image";
+import Link from "@/components/shared/link";
 import { AlertCircle, Check, Copy, Download, QrCode, RefreshCcw, Sparkles } from "lucide-react";
 import QRCode from "qrcode";
 import { useEffect, useRef, useState } from "react";

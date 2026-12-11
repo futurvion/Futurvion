@@ -1,5 +1,31 @@
 # Architectural decisions
 
+## Search indexing rules for the static site
+
+- **Date:** 2026-12-08.
+- **Decision:** Keep page titles, descriptions, and indexing flags in one registry (`lib/route-meta.ts`), read by both the browser and the prerender. Illustrative work pages (`/work` and `/work/*`) stay `noindex, follow` and out of the sitemap. Unknown URLs return a prerendered `noindex` 404 page with HTTP 404, and removed `/jobs`, `/admin`, and `/api` URLs return 410.
+- **Reason:** The React migration left the per-page metadata in unused Next.js exports, published one-line generic descriptions, and indexed `/work` again, reversing the 2026-11-30 decision. A home-page fallback for unknown URLs creates soft-404s.
+- **Status:** Implemented and checked locally; the host configuration needs to be applied when deploying.
+
+## Default-on advertising in the static site
+
+- **Date:** 2026-12-07.
+- **Decision:** When AdSense is configured and enabled, load it on eligible blog articles without any site advertising-choice popup or browser-stored advertising preference. Analytics preferences remain separate.
+- **Reason:** The owner requested default advertising and removal of the advertising popup code after seeing it flicker on reload.
+- **Deployment consequence:** The site does not determine visitor region or provide a certified CMP. Configure any required regional consent management before enabling AdSense for those visitors.
+- **Status:** Implemented locally; live ad serving and regional consent setup remain unverified.
+
+## Static React/Vite migration
+
+- **Date:** 2026-12-07.
+- **Decision:** Replace the Next.js application with a static React/Vite build, prerender the marketing and toolbox routes into separate outputs, and remove the jobs, admin, database, and application API code.
+- **Reason:** The owner requested a React stack and said the backend-dependent jobs and admin pages are not needed for now.
+- **Contact consequence:** The enquiry form opens an email draft; it cannot report delivery or store a lead without a server.
+- **Deployment consequence:** The main and utility domains need static hosting, route fallback, HTTPS, and explicit handling for removed URLs. Existing database rows are untouched by the code change.
+- **Status:** Implemented locally; deployment remains pending.
+
+The Next.js, database, jobs, and admin decisions below are historical and superseded for the current codebase. They remain as a record of earlier implementation choices.
+
 ## Jobs portal persistence and scheduling
 
 - **Date:** 2026-10-22.
@@ -35,7 +61,7 @@ This record separates current code choices from historical approval. Dates and a
 - **Date:** Unknown.
 - **Decision:** Collect a small event set by default when analytics is configured, allow visitors to turn analytics off in privacy preferences, and pseudonymize grouping IDs on the server.
 - **Context/problem:** Measure site usage while limiting directly identifying data.
-- **Chosen approach:** Default to analytics enabled unless `localStorage` stores `deny`; retain an opt-out control, visitor ID in `localStorage`, session ID in `sessionStorage`, HMAC keys in the analytics handler, and coarse referrer/device categories. Advertising remains governed by a separate explicit choice.
+- **Chosen approach:** Default to analytics enabled unless `localStorage` stores `deny`; retain an opt-out control, visitor ID in `localStorage`, session ID in `sessionStorage`, HMAC keys in the analytics handler, and coarse referrer/device categories. Advertising had a separate explicit choice at the time; the current static site's default-on decision above supersedes it.
 - **Alternatives considered:** Unknown.
 - **Consequences/trade-offs:** Configured analytics starts without an affirmative visitor action; visitors can opt out in the privacy preferences UI. Direct API clients can still self-assert consent. No dashboard is provided. Jurisdiction-specific consent requirements must be reviewed before deployment.
 - **Status:** Implemented; legal review remains operator responsibility.

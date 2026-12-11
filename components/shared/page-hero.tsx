@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/shared/link";
 import { ArrowLeft } from "lucide-react";
 ﻿import type { ReactNode } from "react";
 import { HeroAside, type HeroAsideVariant } from "@/components/shared/hero-aside";
